@@ -98,3 +98,17 @@
 .accent-options button {width:30px;height:30px;border:2px solid transparent;border-radius:50%;cursor:pointer}
 .accent-options button.selected {outline:2px solid white;outline-offset:3px}
 @media(max-width:600px){.auth-card,.settings-modal{padding:20px}.graph-form-row button{flex:1 1 40%}}
+
+/* Search input interaction fix */
+.top-search {
+  position: relative;
+  z-index: 20;
+  pointer-events: auto;
+}
+.top-search input {
+  pointer-events: auto !important;
+  user-select: text !important;
+  cursor: text;
+  position: relative;
+  z-index: 21;
+}
