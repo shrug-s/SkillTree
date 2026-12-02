@@ -1444,3 +1444,112 @@ a {
     min-height: 0;
     touch-action: none;
 }
+
+
+/* =====================================
+   INDEPENDENT COLLAPSIBLE SIDE PANELS
+===================================== */
+
+.sidebar,
+.detail-panel {
+    overflow: hidden;
+    transition:
+        width 0.28s ease,
+        min-width 0.28s ease,
+        padding 0.28s ease,
+        opacity 0.2s ease,
+        transform 0.28s ease;
+}
+
+/* LEFT SIDEBAR CLOSED */
+
+.sidebar.sidebar-collapsed {
+    width: 0;
+    min-width: 0;
+    padding-left: 0;
+    padding-right: 0;
+    border-right: 0;
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* RIGHT SIDEBAR CLOSED */
+
+.detail-panel.detail-collapsed {
+    width: 0;
+    min-width: 0;
+    padding-left: 0;
+    padding-right: 0;
+    border-left: 0;
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* LEFT SIDEBAR HEADER */
+
+.side-head-actions {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex-shrink: 0;
+}
+
+.side-head-actions .close-panel {
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 6px;
+}
+
+.side-head-actions .close-panel:hover,
+.close-panel:hover {
+    color: var(--mint);
+    background: #142437;
+}
+
+/* PREVENT HIDDEN CONTENT FROM RECEIVING CLICKS */
+
+.sidebar-collapsed>*,
+.detail-collapsed>* {
+    pointer-events: none;
+}
+
+/* =====================================
+   MOBILE SIDEBAR BEHAVIOR
+===================================== */
+
+@media (max-width: 690px) {
+
+    .sidebar {
+        width: min(78vw, 260px);
+        padding: 18px 12px 13px;
+        transform: translateX(0);
+        opacity: 1;
+        border-right: 1px solid var(--line);
+    }
+
+    .sidebar.sidebar-collapsed {
+        width: min(78vw, 260px);
+        min-width: 0;
+        padding: 18px 12px 13px;
+        border-right: 1px solid var(--line);
+        transform: translateX(-105%);
+        opacity: 0;
+    }
+
+    .detail-panel {
+        width: auto;
+        min-width: 0;
+        transform: translateX(0);
+        opacity: 1;
+    }
+
+    .detail-panel.detail-collapsed {
+        width: auto;
+        min-width: 0;
+        border: 1px solid var(--line);
+        transform: translateX(110%);
+        opacity: 0;
+    }
+}
