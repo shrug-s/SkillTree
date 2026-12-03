@@ -67,7 +67,7 @@
     --accent-line: color-mix(in srgb, var(--accent) 40%, var(--panel));
     --on-accent: #0b1a20;
 
-    /* Shape (Classic interface flattens these) */
+    /* Shape */
     --r-xs: 4px;
     --r-sm: 6px;
     --r-md: 8px;
@@ -126,16 +126,6 @@ html[data-theme='light'] {
     --accent-line: color-mix(in srgb, var(--accent) 55%, #ffffff);
 }
 
-/* Classic interface: square, flat, compact */
-html[data-ui='classic'] {
-    --r-xs: 2px;
-    --r-sm: 2px;
-    --r-md: 3px;
-    --r-lg: 3px;
-    --r-xl: 4px;
-    --blur: none;
-}
-
 /* =====================================================
    BASE
 ===================================================== */
@@ -177,9 +167,6 @@ a {
     background: radial-gradient(ellipse at 48% 40%, var(--bg-glow) 0%, var(--bg) 64%);
 }
 
-html[data-ui='classic'] .app-shell {
-    background: var(--bg);
-}
 
 /* =====================================================
    TOP BAR
@@ -218,9 +205,6 @@ html[data-ui='classic'] .app-shell {
     border: 1px solid var(--accent-line);
 }
 
-html[data-ui='classic'] .brand-mark {
-    border-radius: var(--r-sm);
-}
 
 .brand-accent {
     color: var(--accent-ink);
@@ -315,9 +299,6 @@ html[data-ui='classic'] .brand-mark {
     border-radius: 7px;
 }
 
-html[data-ui='classic'] .icon-btn {
-    border-radius: var(--r-sm);
-}
 
 .icon-btn:hover {
     background: var(--hover);
@@ -342,9 +323,6 @@ html[data-ui='classic'] .icon-btn {
     border: 1px solid var(--accent-line);
 }
 
-html[data-ui='classic'] .avatar {
-    border-radius: var(--r-sm);
-}
 
 /* =====================================================
    LAYOUT
@@ -437,10 +415,6 @@ html[data-ui='classic'] .avatar {
     white-space: nowrap;
 }
 
-html[data-ui='classic'] .nav-item {
-    border-radius: var(--r-sm);
-    padding: 7px 10px;
-}
 
 .nav-item:hover {
     background: var(--hover);
@@ -491,10 +465,6 @@ html[data-ui='classic'] .nav-item {
     white-space: nowrap;
 }
 
-html[data-ui='classic'] .branch-row {
-    border-radius: var(--r-sm);
-    padding: 6px 10px;
-}
 
 .branch-row:hover,
 .branch-row.chosen {
@@ -549,9 +519,6 @@ html[data-ui='classic'] .branch-row {
     flex-shrink: 0;
 }
 
-html[data-ui='classic'] .tiny-icon {
-    border-radius: var(--r-sm);
-}
 
 .tiny-card b {
     font-size: 11px;
@@ -823,9 +790,6 @@ html[data-ui='classic'] .tiny-icon {
     z-index: 3;
 }
 
-html[data-ui='classic'] .search-popover {
-    border-radius: var(--r-md);
-}
 
 .search-label {
     font-size: 9px;
@@ -978,9 +942,6 @@ html[data-ui='classic'] .search-popover {
     box-shadow: 0 0 18px var(--shadow-soft);
 }
 
-html[data-ui='classic'] .node-symbol {
-    border-radius: var(--r-sm);
-}
 
 .node-heading h2 {
     font: 600 18px var(--display);
@@ -997,9 +958,6 @@ html[data-ui='classic'] .node-symbol {
     background: var(--surface);
 }
 
-html[data-ui='classic'] .tag {
-    border-radius: var(--r-xs);
-}
 
 .node-description {
     font-size: 12px;
@@ -1022,9 +980,6 @@ html[data-ui='classic'] .tag {
     font-size: 11px;
 }
 
-html[data-ui='classic'] .save-button {
-    border-radius: var(--r-sm);
-}
 
 .save-button:hover {
     color: var(--gold-hover);
@@ -1198,9 +1153,6 @@ html[data-ui='classic'] .save-button {
     transition: 0.2s;
 }
 
-html[data-ui='classic'] .path-card {
-    border-radius: var(--r-md);
-}
 
 .path-card:hover {
     transform: translateY(-2px);
@@ -1208,10 +1160,6 @@ html[data-ui='classic'] .path-card {
     background: var(--raised);
 }
 
-html[data-ui='classic'] .path-card:hover,
-html[data-ui='classic'] .resource:hover {
-    transform: none;
-}
 
 .path-icon {
     width: 30px;
@@ -1272,12 +1220,39 @@ html[data-ui='classic'] .resource:hover {
 .saved-item {
     display: flex;
     align-items: center;
-    gap: 9px;
-    padding: 12px;
+    gap: 4px;
+    padding: 4px;
     background: var(--surface-2);
     border: 1px solid var(--line-2);
     border-radius: var(--r-md);
     text-align: left;
+}
+
+.saved-open {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: 9px;
+    min-width: 0;
+    padding: 8px;
+    text-align: left;
+}
+
+.saved-remove {
+    display: grid;
+    place-items: center;
+    padding: 7px;
+    color: var(--muted);
+    border-radius: 5px;
+}
+
+.saved-remove:hover {
+    background: color-mix(in srgb, #ff6b81 14%, transparent);
+    color: #ff8fa3;
+}
+
+html[data-theme='light'] .saved-remove:hover {
+    color: #c0334f;
 }
 
 .saved-item:hover {
@@ -1294,7 +1269,7 @@ html[data-ui='classic'] .resource:hover {
     font-size: 10px;
 }
 
-.saved-item svg {
+.saved-open svg {
     color: var(--accent-ink);
 }
 
@@ -1332,9 +1307,6 @@ html[data-ui='classic'] .resource:hover {
     margin-top: 12px;
 }
 
-html[data-ui='classic'] .primary {
-    border-radius: var(--r-sm);
-}
 
 .primary:hover {
     background: var(--accent);
@@ -1721,9 +1693,6 @@ html[data-ui='classic'] .primary {
         box-shadow: 0 -10px 35px var(--shadow);
     }
 
-    html[data-ui='classic'] .detail-panel {
-        border-radius: var(--r-md);
-    }
 
     .detail-panel {
         transform: translateX(0);
@@ -1818,5 +1787,344 @@ html[data-ui='classic'] .primary {
     *::after {
         animation-duration: 0.01ms !important;
         transition-duration: 0.01ms !important;
+    }
+}
+
+/* =====================================================
+   SETTINGS: map structure grid
+===================================================== */
+
+.setting-choice-row.graph-form-row {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.setting-section .setting-note {
+    margin: 10px 0 0;
+}
+
+.auth-primary,
+.auth-secondary {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.auth-sub svg {
+    vertical-align: -2px;
+}
+
+/* =====================================================
+   PATHWAY ROADMAP PAGE
+===================================================== */
+
+.path-back {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    max-width: 850px;
+    margin: 0 auto 20px;
+    padding: 7px 0;
+    color: var(--accent-ink);
+    font-size: 12px;
+}
+
+.path-back svg {
+    transform: rotate(180deg);
+}
+
+.path-back:hover {
+    text-decoration: underline;
+}
+
+.path-detail-page .page-intro {
+    max-width: 850px;
+}
+
+.roadmap {
+    max-width: 850px;
+    margin: 0 auto;
+    display: grid;
+    gap: 12px;
+}
+
+.roadmap-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.roadmap-head h2 {
+    margin: 0;
+    font: 600 18px var(--display);
+}
+
+.roadmap-head span {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.roadmap-stage {
+    display: flex;
+    gap: 13px;
+    padding: 16px;
+    background: var(--surface-2);
+    border: 1px solid var(--line-2);
+    border-radius: var(--r-lg);
+}
+
+.stage-number {
+    width: 28px;
+    height: 28px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: var(--accent-bg-strong);
+    color: var(--accent-ink);
+    font-weight: 700;
+}
+
+.stage-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.stage-content h3 {
+    margin: 2px 0 6px;
+    font: 600 15px var(--display);
+}
+
+.stage-content p,
+.roadmap-project p,
+.roadmap-project li {
+    margin: 0;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.roadmap-concepts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 12px;
+}
+
+.roadmap-concepts button {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 9px;
+    border: 1px solid var(--line-2);
+    border-radius: 7px;
+    background: var(--raised);
+    color: var(--text-3);
+    font-size: 11px;
+}
+
+.roadmap-concepts button:hover {
+    border-color: var(--accent);
+    color: var(--accent-ink);
+}
+
+.roadmap-project {
+    padding: 17px;
+    border: 1px solid var(--line-2);
+    border-radius: var(--r-lg);
+    background: var(--surface-2);
+}
+
+.roadmap-project h3 {
+    margin: 0 0 7px;
+    font: 600 16px var(--display);
+}
+
+.roadmap-project ul {
+    margin: 10px 0 0;
+    padding-left: 18px;
+}
+
+.roadmap-project .primary {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+/* Roadmap: timeline, milestones, capstone */
+
+.roadmap-stage {
+    position: relative;
+}
+
+.stage-rail {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.stage-kicker {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 4px;
+    color: var(--accent-ink);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+}
+
+.roadmap-concepts button svg[fill='currentColor'] {
+    color: var(--gold-text);
+}
+
+.stage-milestone {
+    display: grid;
+    gap: 3px;
+    margin-top: 13px;
+    padding: 10px 12px;
+    border-left: 2px solid var(--accent);
+    border-radius: 0 var(--r-sm) var(--r-sm) 0;
+    background: var(--accent-bg);
+    color: var(--text-3);
+    font-size: 12px;
+    line-height: 1.55;
+}
+
+.stage-milestone b {
+    color: var(--accent-ink);
+    font-size: 9px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.roadmap-project {
+    border-color: var(--accent-line);
+    background:
+        linear-gradient(135deg, var(--accent-bg) 0%, transparent 60%),
+        var(--surface-2);
+}
+
+.roadmap-project h3 {
+    font-size: 18px;
+}
+
+.capstone-label {
+    margin-top: 14px;
+    color: var(--text-2);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.roadmap-project ul {
+    margin-top: 6px;
+}
+
+.roadmap-project li + li {
+    margin-top: 4px;
+}
+
+.roadmap-project .primary {
+    margin-top: 16px;
+}
+
+.path-capstone {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 13px;
+    color: var(--text-4);
+    font-size: 10px;
+    line-height: 1.4;
+}
+
+.path-capstone svg {
+    flex-shrink: 0;
+    color: var(--accent-ink);
+}
+
+/* =====================================================
+   CLASSIC INTERFACE (the original look)
+   Roomier, card-based: wider panels, bigger cards,
+   softer shadows. Widths apply on desktop only so the
+   mobile overlays keep working.
+===================================================== */
+
+html[data-ui='classic'] {
+    --r-md: 10px;
+    --r-lg: 15px;
+}
+
+html[data-ui='classic'] .nav-item {
+    padding: 12px;
+    border-radius: 10px;
+}
+
+html[data-ui='classic'] .branch-row {
+    padding: 10px 12px;
+}
+
+html[data-ui='classic'] .path-grid {
+    gap: 17px;
+}
+
+html[data-ui='classic'] .path-card {
+    padding: 22px;
+    border-radius: 15px;
+}
+
+html[data-ui='classic'] .path-card,
+html[data-ui='classic'] .saved-item,
+html[data-ui='classic'] .roadmap-stage,
+html[data-ui='classic'] .resource,
+html[data-ui='classic'] .tiny-card {
+    box-shadow: 0 3px 10px var(--shadow-soft);
+}
+
+@media (min-width: 691px) {
+    html[data-ui='classic'] .topbar {
+        height: 70px;
+    }
+
+    html[data-ui='classic'] .canvas-head {
+        height: 54px;
+    }
+
+    html[data-ui='classic'] .sidebar {
+        width: 275px;
+        padding: 22px 16px;
+    }
+
+    html[data-ui='classic'] .detail-panel {
+        width: 350px;
+    }
+
+    html[data-ui='classic'] .sidebar.sidebar-collapsed,
+    html[data-ui='classic'] .detail-panel.detail-collapsed {
+        width: 0;
+        padding-left: 0;
+        padding-right: 0;
+    }
+}
+
+/* Phones: two columns for the structure picker */
+@media (max-width: 690px) {
+    .setting-choice-row.graph-form-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .roadmap-stage {
+        padding: 13px;
+    }
+
+    .roadmap-head {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
     }
 }
